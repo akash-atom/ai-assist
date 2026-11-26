@@ -1,0 +1,22 @@
+# CLAUDE.md
+
+## Project overview
+
+Custom CSS + JavaScript for the **AI Assist** Webflow page (site `64f08da4e7effe6dcb06d456`, currently built on the "Test" page `/test-2`, page id `67ab1e749e6e481c1f0b55f2`). Published to npm as the scoped package `@aw-webflow/ai-assist` and consumed via the jsDelivr CDN.
+
+- `style.css` — only what Webflow classes can't express: JS-toggled states, keyframes, and the HtmlEmbed widgets.
+- `script.js` — all interactions.
+
+## Conventions
+
+- All code in `script.js` must use `var` and ES5 syntax (no `let`/`const`, arrow functions, or template literals) for browser compatibility. It is served unbundled.
+- Native Webflow elements use `aiast-*` classes (layout from the site's `u-*` utilities). HtmlEmbed markup uses `aiast-x-*` classes. JS hooks use `data-aiast="…"` attributes (Webflow's HTML import drops classes that have no CSS, so never rely on an unstyled class as a hook).
+- Classes added by JS: `aiast-js` (html), `aiast-go`, `aiast-on`, `aiast-lit`, `aiast-open`, `aiast-closed`, and `aiast-x-*` state classes inside embeds.
+- Images and the film are Webflow assets (`aiast-*` file names) on `cdn.prod.website-files.com`, which sends CORS headers (needed for the WebGL texture).
+
+## Deployment
+
+1. Push to GitHub
+2. Bump the version in `package.json`, then run `npm publish --access public`
+3. jsDelivr serves `https://cdn.jsdelivr.net/npm/@aw-webflow/ai-assist@<version>/style.min.css` and `/script.min.js`
+4. Update both tags in the page head custom code in Webflow (replace the `localhost:53429` dev tags)
