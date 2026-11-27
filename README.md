@@ -3,7 +3,7 @@
 Custom CSS + JS for the **AI Assist** page on the Atomicwork Webflow site (built on the `test` page, slug `/test-2`, for now).
 
 - `style.css` — states, keyframes and the HtmlEmbed widgets (hero dither canvas, film, "You stay in control" tiles, CTA background). All selectors are prefixed `aiast-` / `aiast-x-`. **It is delivered through an HTML Embed on the page, not the CDN** (see below).
-- `script.js` — interactions (ES5): hero intro + film, WebGL dither, words lighting up, sticky screenshot that follows the copy, suggestion pills, tile loops, "See what each one covers" toggle, FAQ.
+- `script.js` — interactions (ES5): hero intro + film, WebGL dither, words lighting up, sticky animated screenshot that follows the copy (each page reflows, then Service Assist slides in and answers; markup lives in three HTML Embeds inside `.aiast-shot-in`), suggestion pills, tile loops, "See what each one covers" toggle, FAQ.
 
 Layout and typography of native elements live in Webflow classes (`aiast-*` + the site's `u-*` utilities).
 

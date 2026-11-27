@@ -1,6 +1,6 @@
 {
   "name": "@aw-webflow/ai-assist",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "",
   "scripts": {
     "start": "parcel script.js --port 53429",

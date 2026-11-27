@@ -221,24 +221,66 @@
     upd();
   }
 
-  /* ---------- 3 sticky screenshot: crossfades to the feature row nearest the middle of the screen ---------- */
-  // Native Webflow elements; the "aiast-on" combo classes (styled in Webflow) mark the active row, image and dot.
+  /* ---------- 3 sticky animated screenshot that follows the feature row nearest the middle of the screen ----------
+     For each row: the page shows full width, pulls its content left ("narrow"), then Service Assist slides in
+     and answers about that page. Rows and dots are native ("aiast-on" combo classes styled in Webflow);
+     the page layers and chats are HtmlEmbed markup (aiast-x-*) inside .aiast-shot-in, a fixed 676x633 layer. */
   function initSurfaces() {
     var pts = $$('.aiast-pt');
     var stage = $('[data-aiast="stage"]');
     if (!pts.length || !stage) { return; }
-    var shots = $$('.aiast-shot-img', stage);
-    var dots = $$('.aiast-dot', stage);
-    var cur = -1;
+    var shot = $('.aiast-shot', stage), inner = $('.aiast-shot-in', stage);
+    var pgs = $$('.' + X + 'xpg', stage), chats = $$('.' + X + 'chat', stage), dots = $$('.aiast-dot', stage);
+    var ON = X + 'on', CLOSED = 'aiast-closed';
+    var cur = -1, started = false, timers = [];
 
-    function set(i) {
-      if (i === cur) { return; }
-      cur = i;
+    function fit() { if (shot && inner) { inner.style.transform = 'scale(' + (shot.clientWidth / 676) + ')'; } }
+    fit();
+    window.addEventListener('resize', fit);
+
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function copy(i) {
       pts.forEach(function (p, k) { toggleClass(p, 'aiast-on', k === i); });
-      shots.forEach(function (s, k) { toggleClass(s, 'aiast-on', k === i); });
       dots.forEach(function (d, k) { toggleClass(d, 'aiast-on', k === i); });
     }
-    set(0);
+    // show page i at full width, chats tucked away
+    function page(i) {
+      pgs.forEach(function (p, k) { toggleClass(p, ON, k === i); });
+      var p = pgs[i];
+      if (p) {
+        p.classList.add(X + 'nt'); p.classList.remove(X + 'narrow'); p.classList.remove(X + 'sin');
+        void p.offsetWidth; p.classList.remove(X + 'nt');
+      }
+      chats.forEach(function (c, k) { c.className = X + 'chat' + (k === i ? ' ' + ON : ''); });
+    }
+    function narrow(i) { if (pgs[i]) { pgs[i].classList.add(X + 'narrow'); } }
+    // rows 1 and 3 swap their highlighted card in once the answer lands
+    var SIN = { 0: 3500, 2: 4250 };
+    function open(i) {
+      stage.classList.remove(CLOSED);
+      if (chats[i]) { chats[i].className = X + 'chat ' + ON + ' ' + X + 'talk'; }
+      if (SIN[i] && pgs[i]) { later(function () { pgs[i].classList.add(X + 'sin'); }, SIN[i]); }
+    }
+    function run(i, first) {
+      clear();
+      if (reduce) {
+        page(i); narrow(i); stage.classList.remove(CLOSED);
+        if (chats[i]) { chats[i].className = X + 'chat ' + ON + ' ' + X + 'done'; }
+        if (SIN[i] && pgs[i]) { pgs[i].classList.add(X + 'sin'); }
+        return;
+      }
+      stage.classList.add(CLOSED);
+      var t = first ? 0 : 420;
+      later(function () { page(i); }, t);
+      later(function () { narrow(i); }, t + 1000);
+      later(function () { open(i); }, t + 1450);
+    }
+    function set(i) {
+      if (i === cur) { return; }
+      cur = i; copy(i);
+      if (started) { run(i, false); } else { page(i); }
+    }
     function upd() {
       if (!stage.offsetParent) { return; } // stage hidden on tablet / mobile
       var mid = window.innerHeight / 2, best = 0, bd = 1e9;
@@ -248,8 +290,38 @@
       });
       set(best);
     }
+    set(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { started = true; fit(); run(cur, true); }
+        else { started = false; clear(); stage.classList.add(CLOSED); }
+      }, { threshold: 0.5 }).observe(stage);
+    } else { started = true; run(cur, true); }
     window.addEventListener('scroll', upd, { passive: true });
     upd();
+    initComposer(chats);
+  }
+
+  // suggestion pills fill the composer; typing works, sending is off in this preview
+  function initComposer(chats) {
+    chats.forEach(function (c) {
+      var inp = $('.' + X + 'cin', c), ui = $('.' + X + 'ui', c), send = $('.' + X + 'csend', c);
+      if (!inp || !ui) { return; }
+      function live() { toggleClass(ui, X + 'live', document.activeElement === inp || inp.value.length > 0); }
+      function nope() {
+        if (!send) { return; }
+        send.classList.remove(X + 'nope'); void send.offsetWidth; send.classList.add(X + 'nope');
+      }
+      inp.addEventListener('focus', live); inp.addEventListener('blur', live); inp.addEventListener('input', live);
+      $$('.' + X + 'pillbtn', c).forEach(function (b) {
+        b.addEventListener('click', function () {
+          inp.value = b.getAttribute('data-t') || ''; inp.focus();
+          var n = inp.value.length; inp.setSelectionRange(n, n);
+        });
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nope(); } });
+      if (send) { send.addEventListener('click', function () { nope(); inp.focus(); }); }
+    });
   }
 
   /* ---------- 4 tiny loops only while each graphic is on screen ---------- */
