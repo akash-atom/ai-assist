@@ -1,9 +1,10 @@
 {
   "name": "@aw-webflow/ai-assist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
   "scripts": {
-    "start": "parcel script.js style.css --port 53429",
+    "start": "parcel script.js --port 53429",
+    "embed": "node build-embed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "license": "ISC",

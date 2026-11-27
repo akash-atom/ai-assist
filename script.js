@@ -40,7 +40,6 @@
     initDither();
     initShift();
     initSurfaces();
-    initChatComposer();
     initTiles();
     initCapsToggle();
     // 7 FAQ uses the site's "FAQ dropdown" component (native Webflow dropdown) — no script needed
@@ -222,34 +221,24 @@
     upd();
   }
 
-  /* ---------- 3 sticky screen: chat slides in, then plays like a live chat ---------- */
+  /* ---------- 3 sticky screenshot: crossfades to the feature row nearest the middle of the screen ---------- */
+  // Native Webflow elements; the "aiast-on" combo classes (styled in Webflow) mark the active row, image and dot.
   function initSurfaces() {
     var pts = $$('.aiast-pt');
     var stage = $('[data-aiast="stage"]');
     if (!pts.length || !stage) { return; }
-    var ctx = $$('.' + X + 'shot .' + X + 'ctx', stage);
-    var chats = $$('.' + X + 'slot .' + X + 'chat', stage);
-    var dots = $$('.' + X + 'dots span', stage);
-    var cur = 0, seen = false;
-    pts[0].classList.add('aiast-on');
+    var shots = $$('.aiast-shot-img', stage);
+    var dots = $$('.aiast-dot', stage);
+    var cur = -1;
 
-    function talk(c) {
-      if (reduce) { c.classList.add(X + 'done'); return; }
-      c.classList.remove(X + 'talk', X + 'done'); void c.offsetWidth; c.classList.add(X + 'talk');
-    }
-    function chatClass(extra) { return X + 'chat' + (extra ? ' ' + X + extra.split(' ').join(' ' + X) : ''); }
     function set(i) {
       if (i === cur) { return; }
-      var down = i > cur, prev = chats[cur], next = chats[i];
-      next.className = chatClass(down ? 'na' : 'na top'); void next.offsetWidth;
-      next.className = chatClass('on');
-      prev.className = chatClass(down ? 'up' : 'down');
-      chats.forEach(function (c, k) { if (k !== i && k !== cur) { c.className = chatClass('na'); } });
-      cur = i; talk(next);
+      cur = i;
       pts.forEach(function (p, k) { toggleClass(p, 'aiast-on', k === i); });
-      ctx.forEach(function (c, k) { toggleClass(c, X + 'on', k === i); });
-      dots.forEach(function (d, k) { toggleClass(d, X + 'on', k === i); });
+      shots.forEach(function (s, k) { toggleClass(s, 'aiast-on', k === i); });
+      dots.forEach(function (d, k) { toggleClass(d, 'aiast-on', k === i); });
     }
+    set(0);
     function upd() {
       if (!stage.offsetParent) { return; } // stage hidden on tablet / mobile
       var mid = window.innerHeight / 2, best = 0, bd = 1e9;
@@ -259,32 +248,8 @@
       });
       set(best);
     }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !seen) { seen = true; talk(chats[cur]); }
-      }, { threshold: 0.5 }).observe(stage);
-    }
     window.addEventListener('scroll', upd, { passive: true });
     upd();
-  }
-
-  /* ---------- 3 suggestion pills fill the composer; sending is off in this preview ---------- */
-  function initChatComposer() {
-    $$('.' + X + 'slot .' + X + 'chat').forEach(function (c) {
-      var inp = $('.' + X + 'cin', c), ui = $('.' + X + 'ui', c), send = $('.' + X + 'csend', c);
-      if (!inp || !ui) { return; }
-      function live() { toggleClass(ui, X + 'live', document.activeElement === inp || inp.value.length > 0); }
-      function nope() { if (!send) { return; } send.classList.remove(X + 'nope'); void send.offsetWidth; send.classList.add(X + 'nope'); }
-      inp.addEventListener('focus', live); inp.addEventListener('blur', live); inp.addEventListener('input', live);
-      $$('.' + X + 'pillbtn', c).forEach(function (b) {
-        b.addEventListener('click', function () {
-          inp.value = b.getAttribute('data-t'); inp.focus();
-          var n = inp.value.length; inp.setSelectionRange(n, n);
-        });
-      });
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nope(); } });
-      if (send) { send.addEventListener('click', function () { nope(); inp.focus(); }); }
-    });
   }
 
   /* ---------- 4 tiny loops only while each graphic is on screen ---------- */

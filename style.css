@@ -6,7 +6,7 @@
  *   1. states toggled by script.js (is-on / open / closed / lit …)
  *   2. keyframe animations
  *   3. the HtmlEmbed widgets (classes prefixed `aiast-x-`): hero media, film,
- *      sticky product screenshot with the chat demo, "You stay in control" tiles,
+ *      "You stay in control" tiles,
  *      and the final CTA background.
  * Every selector is prefixed so nothing leaks into the rest of the site.
  */
@@ -44,11 +44,6 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 .aiast-pt{transition:opacity .5s ease}
 .aiast-js .aiast-pt{opacity:.28}
 .aiast-js .aiast-pt.aiast-on{opacity:1}
-@media (min-width:992px) and (max-width:1180px){
-  body .aiast-feat{grid-template-columns:minmax(0,1fr) 440px;grid-column-gap:40px;column-gap:40px}
-  .aiast-x-shot{transform:scale(.651);transform-origin:top left}
-  .aiast-x-stage{height:412px;top:calc(50vh - 206px + 32px)}
-}
 @media (max-width:991px){.aiast-js .aiast-pt{opacity:1}}
 
 /* ---------- 3.5 built in ---------- */
@@ -67,7 +62,7 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 /* ================================================================
  * Embedded widgets (aiast-x-*) — ported 1:1 from the design file
  * ================================================================ */
-.aiast-x-stage,.aiast-x-tile,.aiast-x-video{font-family:'Geist Variablefont',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.aiast-x-tile,.aiast-x-video{font-family:'Geist Variablefont',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .aiast-x-video{position:relative;z-index:3;width:100%;aspect-ratio:16/9;margin:22vh auto 0;border-radius:18px;overflow:hidden;
   background:#fdfbf7;border:1px solid rgba(255,255,255,.55);
   -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 30px 80px rgba(70,20,80,.2);display:grid;place-items:center;
@@ -91,58 +86,7 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 @keyframes aiast-dIn{to{opacity:1;filter:blur(0);transform:none}}
 @keyframes aiast-vIn{to{opacity:1;transform:none}}
 @keyframes aiast-ping{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
-.aiast-x-stage{position:sticky;top:calc(50vh - 317px + 32px);height:634px;align-self:start;margin-top:calc(41vh - 317px)}
-.aiast-x-shot{position:relative;width:676px;height:633px;border-radius:12px;overflow:hidden;background:#f3eef6}
-.aiast-x-shot-in{position:absolute;left:0;top:0;width:520px;height:487px;transform:scale(1.3);transform-origin:0 0}
-.aiast-x-shot .aiast-x-ctx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
-.aiast-x-shot .aiast-x-ctx.aiast-x-on{opacity:1}
-.aiast-x-slot{position:absolute;left:214.04px;top:48.14px;width:275.65px;bottom:0;overflow:hidden;background:#FCFBFE}
-.aiast-x-chat{position:absolute;left:0;top:0;width:275.65px;height:460px;background-size:275.65px auto;background-repeat:no-repeat;transform:translateY(100%);transition:transform .75s var(--aiast-out),opacity .45s ease}
-.aiast-x-chat.aiast-x-on{transform:none}
-.aiast-x-chat.aiast-x-up{transform:translateY(-14%);opacity:0}
-.aiast-x-chat.aiast-x-down{transform:translateY(14%);opacity:0}
-.aiast-x-chat.aiast-x-top{transform:translateY(-100%)}
-.aiast-x-chat.aiast-x-na{transition:none}
-/* chat interface micro-animation: prompt lands, AI types, reply streams in, suggestions appear */
-.aiast-x-cover{position:absolute;left:0;right:0;background:#FCFBFE}
-.aiast-x-cut{position:absolute;left:0;right:0;background-image:inherit;background-size:275.65px auto;background-repeat:no-repeat}
-.aiast-x-chat .aiast-x-u,.aiast-x-chat .aiast-x-ah,.aiast-x-chat .aiast-x-sg{opacity:0}
-.aiast-x-chat .aiast-x-ab{height:var(--h);opacity:0}
-.aiast-x-typing{position:absolute;left:36.8px;display:flex;gap:3px;padding:6px 8px;border-radius:8px;background:#F1EEF6;opacity:0}
-.aiast-x-typing i{width:4px;height:4px;border-radius:50%;background:#8C8A94;animation:aiast-bounce 1s ease-in-out infinite}
-.aiast-x-typing i:nth-child(2){animation-delay:.15s}.aiast-x-typing i:nth-child(3){animation-delay:.3s}
-.aiast-x-chat.aiast-x-talk .aiast-x-u{animation:aiast-msg .45s var(--aiast-out) .55s forwards}
-.aiast-x-chat.aiast-x-talk .aiast-x-ah{animation:aiast-fade .3s ease 1.05s forwards}
-.aiast-x-chat.aiast-x-talk .aiast-x-typing{animation:aiast-typing 1.1s ease 1.1s forwards}
-.aiast-x-chat.aiast-x-talk .aiast-x-ab{animation:aiast-msg .55s var(--aiast-out) 2.15s forwards}
-.aiast-x-chat.aiast-x-talk .aiast-x-sg{animation:aiast-msg .45s var(--aiast-out) 2.9s forwards}
-.aiast-x-chat.aiast-x-done .aiast-x-u,.aiast-x-chat.aiast-x-done .aiast-x-ah,.aiast-x-chat.aiast-x-done .aiast-x-sg{opacity:1;animation:none}
-.aiast-x-chat.aiast-x-done .aiast-x-ab{opacity:1;animation:none}
-.aiast-x-chat.aiast-x-done .aiast-x-typing{display:none}
-@keyframes aiast-msg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes aiast-fade{to{opacity:1}}
-@keyframes aiast-typing{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}
-@keyframes aiast-stream{to{height:var(--h)}}
-@keyframes aiast-bounce{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
-.aiast-x-ui{position:absolute;inset:0;pointer-events:none}
-.aiast-x-chat.aiast-x-on .aiast-x-ui{pointer-events:auto}
-.aiast-x-ui .aiast-x-pillbtn{position:absolute;height:19.2px;border:0;border-radius:999px;background:transparent;cursor:pointer;padding:0;transition:background-color .15s}
-.aiast-x-ui .aiast-x-pillbtn:hover{background:rgba(24,24,27,.05)}
-.aiast-x-ui .aiast-x-pillbtn:active{background:rgba(24,24,27,.1)}
-.aiast-x-ui .aiast-x-pillbtn:focus-visible,.aiast-x-ui .aiast-x-csend:focus-visible{outline:1.5px solid #8B5CF6;outline-offset:1px}
-.aiast-x-ui .aiast-x-cin{position:absolute;width:228px;height:15px;padding:0;margin:0;border:0;outline:0;background:#fff;font-family:Inter,'Geist Variablefont',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:9.03px;line-height:13.2px;color:#18181B;caret-color:#18181B}
-.aiast-x-ui .aiast-x-cin::placeholder{color:#A1A1AA;opacity:1}
-.aiast-x-ui .aiast-x-cin{padding-left:3px}
-.aiast-x-ui .aiast-x-fcaret{position:absolute;width:1px;height:11px;background:#18181B;pointer-events:none;animation:aiast-blink 1.05s steps(1,end) infinite}
-.aiast-x-ui.aiast-x-live .aiast-x-fcaret{display:none}
-@keyframes aiast-blink{50%{opacity:0}}
-.aiast-x-ui .aiast-x-csend{position:absolute;width:14.4px;height:14.4px;border-radius:50%;border:0;background:transparent;cursor:not-allowed;padding:0}
-.aiast-x-ui .aiast-x-csend.aiast-x-nope{animation:aiast-nope2 .4s ease}
-@keyframes aiast-nope2{25%,75%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
-.aiast-x-dots{display:flex;gap:6px;justify-content:center;margin-top:16px}
-.aiast-x-dots span{width:6px;height:6px;border-radius:50%;background:#d9d9d9;transition:all .4s}
-.aiast-x-dots span.aiast-x-on{background:#181818;width:18px;border-radius:3px}
-.aiast-x-pt-shot{display:none}
+
 .aiast-x-tile{position:relative;height:252px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background-size:cover;background-position:center}
 .aiast-x-card{background:#fff;border:1px solid #ECE8F0;border-radius:6px;box-shadow:0 6px 18px rgba(40,20,60,.07)}
 .aiast-x-row{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;line-height:18px;color:#292929}
