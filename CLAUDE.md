@@ -11,6 +11,7 @@ Custom CSS + JavaScript for the **AI Assist** Webflow page (site `64f08da4e7effe
 
 - All code in `script.js` must use `var` and ES5 syntax (no `let`/`const`, arrow functions, or template literals) for browser compatibility. It is served unbundled.
 - Native Webflow elements use `aiast-*` classes (layout from the site's `u-*` utilities). HtmlEmbed markup uses `aiast-x-*` classes. JS hooks use `data-aiast="…"` attributes (Webflow's HTML import drops classes that have no CSS, so never rely on an unstyled class as a hook).
+- Product-surface rows (`.aiast-pt`) can be reordered freely: each row's `data-aiast-screen` attribute names the screen it shows (0 queue, 1 incident, 2 workflows, 3 dashboard, which is their order in the three stage embeds). Without the attribute a row uses its position.
 - Classes added by JS: `aiast-js` (html), `aiast-go`, `aiast-on`, `aiast-lit`, `aiast-open`, `aiast-closed`, `aiast-wait`, and `aiast-x-*` state classes inside embeds.
 - Images and the film are Webflow assets (`aiast-*` file names) on `cdn.prod.website-files.com`, which sends CORS headers (needed for the WebGL texture).
 

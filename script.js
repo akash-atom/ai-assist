@@ -233,6 +233,12 @@
     var pgs = $$('.' + X + 'xpg', stage), chats = $$('.' + X + 'chat', stage), dots = $$('.aiast-dot', stage);
     var ON = X + 'on', CLOSED = 'aiast-closed';
     var cur = -1, started = false, timers = [];
+    // which screen (page layer + chat, in markup order) each row shows: data-aiast-screen on the row, else its position.
+    // Rows can be reordered in Webflow without touching the embeds.
+    var scr = pts.map(function (p, k) {
+      var v = parseInt(p.getAttribute('data-aiast-screen'), 10);
+      return isNaN(v) ? k : v;
+    });
     // each chat's own classes from the markup (e.g. aiast-x-live4), kept when its state classes are reset
     var base = chats.map(function (c) {
       return c.className.replace(/\baiast-x-(on|talk|done|press|added)\b/g, '').replace(/\s+/g, ' ').trim();
@@ -260,9 +266,9 @@
       chats.forEach(function (c, k) { state(k, k === i ? ON : ''); });
     }
     function narrow(i) { if (pgs[i]) { pgs[i].classList.add(X + 'narrow'); } }
-    // rows 1, 3 and 4 swap their highlighted card / widget in once the answer lands
+    // screens (markup order: queue, incident, workflows, dashboard) whose highlighted card / widget swaps in once the answer lands
     var SIN = { 0: 3500, 2: 4250, 3: 7900 };
-    // row 4: "Add to dashboard" gets pressed, then shows as added
+    // dashboard screen: "Add to Weekly review" gets pressed, then shows as added
     var PRESS = { 3: 7400 };
     function open(i) {
       stage.classList.remove(CLOSED);
@@ -290,7 +296,7 @@
     function set(i) {
       if (i === cur) { return; }
       cur = i; copy(i);
-      if (started) { run(i, false); } else { page(i); }
+      if (started) { run(scr[i], false); } else { page(scr[i]); }
     }
     function upd() {
       if (!stage.offsetParent) { return; } // stage hidden on tablet / mobile
@@ -309,11 +315,11 @@
           // first view: let the screenshot rise in before the page starts reflowing
           var first = stage.classList.contains('aiast-wait');
           stage.classList.remove('aiast-wait'); started = true; fit();
-          if (first) { later(function () { run(cur, true); }, 650); } else { run(cur, true); }
+          if (first) { later(function () { run(scr[cur], true); }, 650); } else { run(scr[cur], true); }
         }
         else { started = false; clear(); stage.classList.add(CLOSED); }
       }, { threshold: 0.5 }).observe(stage);
-    } else { started = true; run(cur, true); }
+    } else { started = true; run(scr[cur], true); }
     window.addEventListener('scroll', upd, { passive: true });
     upd();
     initComposer(chats);
