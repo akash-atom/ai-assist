@@ -48,6 +48,9 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 
 /* animated screenshot (3 HtmlEmbeds inside the native .aiast-shot-in, a fixed 676x633 layer the script scales to fit).
    Each page starts full width, pulls its content left (narrow), then Service Assist slides in and answers. */
+/* the screenshot rises in the first time the stage comes into view (script adds aiast-wait, then drops it) */
+.aiast-stage .aiast-shot{transform-origin:50% 60%;transition:opacity .6s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.aiast-stage.aiast-wait .aiast-shot{opacity:0;transform:translateY(28px) scale(.92)}
 .aiast-shot-in{--aiast-inter:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--aiast-out:cubic-bezier(.22,1,.36,1)}
 .aiast-x-ctx{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .55s ease}
 .aiast-x-ctx.aiast-x-on{opacity:1}
@@ -62,12 +65,12 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 .aiast-x-xser{position:absolute;max-width:none;opacity:0;transform:translateY(4px) scale(.965);transition:opacity .45s ease,transform .6s var(--aiast-out);filter:drop-shadow(0 4px 10px rgba(40,20,60,.08))}
 .aiast-x-xpg.aiast-x-sin .aiast-x-xser{opacity:1;transform:none}
 .aiast-x-slot{position:absolute;left:278.9px;top:29.9px;width:357.5px;bottom:0;overflow:hidden}
-.aiast-x-chat{--o:.6s;position:absolute;left:0;top:0;width:357.5px;height:604px;background-size:357.5px auto;background-repeat:no-repeat;opacity:0;transform:translateX(102%);transition:transform .8s var(--aiast-out)}
+.aiast-x-chat{--o:.6s;position:absolute;left:0;top:0;width:357.5px;height:604px;background-size:357.5px auto;background-repeat:no-repeat;opacity:0;transform:translateY(18px);transition:transform .6s var(--aiast-out),opacity .45s ease}
 .aiast-x-chat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:#E9E5EF;z-index:2;pointer-events:none}
 .aiast-x-chat.aiast-x-on{opacity:1}
 .aiast-stage:not(.aiast-closed) .aiast-x-chat.aiast-x-on{transform:none}
 .aiast-stage.aiast-closed .aiast-x-slot{pointer-events:none}
-.aiast-stage.aiast-closed .aiast-x-chat{transition:transform .38s cubic-bezier(.5,0,.75,0)}
+.aiast-stage.aiast-closed .aiast-x-chat{opacity:0;transition:transform .3s ease-in,opacity .25s ease-in}
 .aiast-x-chat:not(.aiast-x-on) .aiast-x-ui{display:none}
 .aiast-x-cover{position:absolute;left:0;right:0;background:#FCFBFE}
 .aiast-x-cut{position:absolute;left:0;right:0;background-image:inherit;background-size:357.5px auto;background-repeat:no-repeat}
@@ -105,15 +108,13 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 .aiast-x-pillbtn.aiast-x-xp:hover{background:#F6F5F9}
 .aiast-x-cin{position:absolute;width:286px;height:19px;margin:0;padding:0 0 0 3px;border:0;outline:0;background:#fff;font-family:var(--aiast-inter);font-size:11.74px;line-height:17.2px;color:#18181B;caret-color:#18181B}
 .aiast-x-cin::placeholder{color:#A1A1AA;opacity:1}
-.aiast-x-fcaret{position:absolute;width:1.2px;height:14px;background:#18181B;pointer-events:none;animation:aiast-blink 1.05s steps(1,end) infinite}
-.aiast-x-ui.aiast-x-live .aiast-x-fcaret{display:none}
+.aiast-x-fcaret{display:none}
 .aiast-x-csend{position:absolute;width:18.7px;height:18.7px;border-radius:50%;border:0;background:transparent;cursor:not-allowed;padding:0}
 .aiast-x-csend.aiast-x-nope{animation:aiast-nope .4s ease}
 @keyframes aiast-msg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes aiast-fade{to{opacity:1}}
 @keyframes aiast-typing{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}
 @keyframes aiast-bounce{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}
-@keyframes aiast-blink{50%{opacity:0}}
 @keyframes aiast-nope{25%,75%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
 
 /* ---------- 3.5 built in ---------- */
@@ -261,3 +262,74 @@ html:not(.aiast-js) .aiast-x-video{opacity:1;transform:none;animation:none}
 @keyframes aiast-ckLoop{0%,20%{transform:scale(0)}28%{transform:scale(1.2)}34%,85%{transform:scale(1)}92%,100%{transform:scale(0)}}
 @keyframes aiast-spin{to{transform:rotate(360deg)}}
 @keyframes aiast-shim{from{background-position:100% 0}to{background-position:-100% 0}}
+/* ---------- product surfaces v4: 3rd chat builds a vendor setup step by step; 4th screen is a dashboard (new rules only) ---------- */
+.aiast-x-xpg .aiast-x-xwid{position:absolute;display:block;box-sizing:border-box;left:var(--wl);top:var(--wt);width:var(--ww);height:var(--wh);opacity:var(--wo,1);transition:left .9s var(--rf),top .9s var(--rf),width .9s var(--rf),height .9s var(--rf),opacity .55s ease}
+.aiast-x-xpg.aiast-x-narrow .aiast-x-xwid{left:var(--nl,var(--wl));top:var(--nt,var(--wt));width:var(--nw,var(--ww));height:var(--nh,var(--wh));opacity:var(--no,var(--wo,1))}
+.aiast-x-xpg.aiast-x-nt .aiast-x-xwid{transition:none!important}
+.aiast-x-chat .aiast-x-ctitle{position:absolute;left:16px;top:12.5px;font:600 11.1px/15px var(--aiast-inter);color:#18181B}
+.aiast-x-chat .aiast-x-cpatch{position:absolute}
+.aiast-x-bstep{position:relative;display:flex;align-items:center;gap:9px;height:44px;box-sizing:border-box;padding:0 10px 0 9px;border:1px solid #E8E6EF;border-radius:10px;background:#fff;overflow:hidden;margin:0 0 5px}
+.aiast-x-bstep .aiast-x-bi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.aiast-x-bstep .aiast-x-bi svg{width:15px;height:15px}
+.aiast-x-bstep .aiast-x-bt{min-width:0;flex:1;padding-right:58px}
+.aiast-x-bstep .aiast-x-bt b{display:block;font:600 10.9px/13px var(--aiast-inter);white-space:nowrap}
+.aiast-x-bstep .aiast-x-bt span{display:block;font:400 9.2px/12px var(--aiast-inter);color:#6B6A73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiast-x-bstep .aiast-x-sa,.aiast-x-bstep .aiast-x-sb{position:absolute;right:10px;top:50%;margin-top:-9px;height:18px;display:flex;align-items:center;gap:5px;font:500 9.2px/1 var(--aiast-inter);opacity:0}
+.aiast-x-bstep .aiast-x-sa{color:#7a7985}
+.aiast-x-bstep .aiast-x-sa i{width:9px;height:9px;border-radius:50%;border:1.6px solid #DDD5F5;border-top-color:#7C3AED;animation:aiast-spin .7s linear infinite}
+.aiast-x-bstep .aiast-x-sb{padding:0 8px 0 6px;border-radius:999px;background:#E3F5EA;color:#157A47;font-weight:600}
+.aiast-x-bstep .aiast-x-sb.aiast-x-draft{background:#FCEBD0;color:#9A5B13}
+.aiast-x-bstep .aiast-x-sb svg{width:10px;height:10px}
+.aiast-x-chat.aiast-x-talk .aiast-x-bstep .aiast-x-sa{animation:aiast-sa calc(var(--d) - var(--t)) linear calc(var(--o) + var(--t)) forwards}
+@keyframes aiast-sa{0%{opacity:0}12%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.aiast-x-chat.aiast-x-talk .aiast-x-bstep .aiast-x-sb{animation:aiast-fade .3s ease calc(var(--o) + var(--d)) forwards}
+.aiast-x-chat.aiast-x-done .aiast-x-bstep .aiast-x-sa{opacity:0}
+.aiast-x-chat.aiast-x-done .aiast-x-bstep .aiast-x-sb{opacity:1}
+.aiast-x-bstep::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,#8B5CF6,transparent);opacity:0}
+.aiast-x-chat.aiast-x-talk .aiast-x-bstep::after{animation:aiast-shimw calc(var(--d) - var(--t)) ease-in-out calc(var(--o) + var(--t)) 1 both}
+@keyframes aiast-shimw{0%{opacity:1;transform:translateX(-100%)}90%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
+.aiast-x-addbtn.aiast-x-rvw{cursor:pointer}
+.aiast-x-xwid{overflow:hidden;transform:translateY(6px) scale(.97);transition:opacity .5s ease,transform .7s var(--aiast-out),left .9s var(--rf),top .9s var(--rf),width .9s var(--rf),height .9s var(--rf)}
+.aiast-x-xpg.aiast-x-sin .aiast-x-xwid{opacity:1!important;transform:none}
+.aiast-x-xwid .aiast-x-wt{position:absolute;left:10px;top:9px;font:600 9.6px/12px var(--aiast-inter);color:#18181B}
+.aiast-x-xwid .aiast-x-ws{position:absolute;left:10px;top:22px;right:8px;font:400 7.2px/9px var(--aiast-inter);color:#7a7985;white-space:nowrap;overflow:hidden}
+.aiast-x-xwid .aiast-x-wr{position:absolute;left:10px;right:10px;top:38px}
+.aiast-x-xwid .aiast-x-wrow{display:flex;align-items:center;gap:4px;height:19px}
+.aiast-x-xwid .aiast-x-wl{width:76px;font:400 7.3px/9px var(--aiast-inter);color:#2A2738;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiast-x-xwid .aiast-x-wb{flex:1;height:9px}
+.aiast-x-xwid .aiast-x-wb b{display:block;height:100%;width:var(--w);border-radius:3px;border:1px solid #8FB0D6;background:linear-gradient(90deg,#A9C3E0,#CBDBEE);transform-origin:0 50%;transform:scaleX(0)}
+.aiast-x-xpg.aiast-x-sin .aiast-x-xwid .aiast-x-wb b{animation:aiast-awr .7s var(--aiast-out) both;animation-delay:calc(.25s + var(--i)*.08s)}
+@keyframes aiast-awr{from{transform:scaleX(0)}to{transform:none}}
+.aiast-x-xwid .aiast-x-wv{width:21px;text-align:right;font:500 7.5px/9px var(--aiast-inter);color:#2A2738}
+.aiast-x-xwid .aiast-x-wf{position:absolute;left:10px;bottom:8px;font:400 7px/9px var(--aiast-inter);color:#7a7985}
+.aiast-x-live4{background-repeat:no-repeat}
+.aiast-x-live4 .aiast-x-ctitle{position:absolute;left:16px;top:12.5px;font:600 11.1px/15px var(--aiast-inter);color:#18181B}
+.aiast-x-live4 .aiast-x-cpatch{position:absolute}
+.aiast-x-live4 .aiast-x-ub{max-width:212px}
+.aiast-x-live4 .aiast-x-rbs{position:absolute;font:400 11.74px/18px var(--aiast-inter);color:#18181B}
+.aiast-x-live4 .aiast-x-rbs .aiast-x-rb{margin:0 0 6px}
+.aiast-x-live4 .aiast-x-rbs b{font-weight:600}
+.aiast-x-cchart{box-sizing:border-box;padding:10px 12px 9px;border:1px solid #E8E6EF;border-radius:10px;background:#fff}
+.aiast-x-cchart .aiast-x-ct1{font:600 11.4px/14px var(--aiast-inter)}
+.aiast-x-cchart .aiast-x-ct2{font:400 9.6px/13px var(--aiast-inter);color:#7a7985;margin-bottom:6px}
+.aiast-x-cchart .aiast-x-ct3{font:400 8.8px/11px var(--aiast-inter);color:#8A879A;margin-top:3px}
+.aiast-x-crow{display:flex;align-items:center;gap:7px;height:21px}
+.aiast-x-crow .aiast-x-cl{width:104px;font:400 10px/12px var(--aiast-inter);color:#2A2738;white-space:nowrap}
+.aiast-x-crow .aiast-x-cb{flex:1;height:10px}
+.aiast-x-crow .aiast-x-cb b{display:block;height:100%;width:var(--w);border-radius:4px;border:1px solid #8FB0D6;background:linear-gradient(90deg,#A9C3E0,#CBDBEE);transform-origin:0 50%}
+.aiast-x-chat.aiast-x-talk .aiast-x-crow .aiast-x-cb b{transform:scaleX(0);animation:aiast-awr .7s var(--aiast-out) both;animation-delay:calc(var(--o) + 3.7s + var(--i)*.09s)}
+.aiast-x-crow .aiast-x-cv{width:28px;text-align:right;font:500 10px/12px var(--aiast-inter);color:#2A2738}
+.aiast-x-cact{display:flex;gap:7px;margin-top:2px}
+.aiast-x-addbtn,.aiast-x-ghostbtn{height:26px;border-radius:8px;font:500 10.6px/1 var(--aiast-inter);cursor:default;display:inline-flex;align-items:center;gap:5px;padding:0 11px;white-space:nowrap}
+.aiast-x-addbtn{border:0;background:#16161A;color:#fff;transition:background .35s ease,color .35s ease,transform .2s ease}
+.aiast-x-addbtn .aiast-x-b{display:none}
+.aiast-x-addbtn svg{width:11px;height:11px}
+.aiast-x-live4.aiast-x-press .aiast-x-addbtn{transform:scale(.94);background:#4b2fb8}
+.aiast-x-live4.aiast-x-added .aiast-x-addbtn{background:#E3F5EA;color:#157A47}
+.aiast-x-live4.aiast-x-added .aiast-x-addbtn .aiast-x-a{display:none}
+.aiast-x-live4.aiast-x-added .aiast-x-addbtn .aiast-x-b{display:inline-flex;align-items:center;gap:5px}
+.aiast-x-ghostbtn{border:1px solid #E5E5E5;background:#fff;color:#18181B}
+.aiast-x-live4 .aiast-x-sg{animation:none!important;opacity:0;transition:opacity .45s ease .25s}
+.aiast-x-live4.aiast-x-added .aiast-x-sg{opacity:1}
+.aiast-x-cchipx{position:absolute;display:flex;align-items:center;gap:5px;height:18.4px;padding:0 6px 0 6px;border-radius:5px;background:#EDEDF0;font:500 9.6px/1 var(--aiast-inter);color:#2e2e33;pointer-events:none}
+.aiast-x-cchipx i{font-style:normal;font-size:10px;color:#6b6b73}

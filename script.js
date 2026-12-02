@@ -233,6 +233,11 @@
     var pgs = $$('.' + X + 'xpg', stage), chats = $$('.' + X + 'chat', stage), dots = $$('.aiast-dot', stage);
     var ON = X + 'on', CLOSED = 'aiast-closed';
     var cur = -1, started = false, timers = [];
+    // each chat's own classes from the markup (e.g. aiast-x-live4), kept when its state classes are reset
+    var base = chats.map(function (c) {
+      return c.className.replace(/\baiast-x-(on|talk|done|press|added)\b/g, '').replace(/\s+/g, ' ').trim();
+    });
+    function state(k, s) { chats[k].className = base[k] + (s ? ' ' + s : ''); }
 
     function fit() { if (shot && inner) { inner.style.transform = 'scale(' + (shot.clientWidth / 676) + ')'; } }
     fit();
@@ -252,21 +257,27 @@
         p.classList.add(X + 'nt'); p.classList.remove(X + 'narrow'); p.classList.remove(X + 'sin');
         void p.offsetWidth; p.classList.remove(X + 'nt');
       }
-      chats.forEach(function (c, k) { c.className = X + 'chat' + (k === i ? ' ' + ON : ''); });
+      chats.forEach(function (c, k) { state(k, k === i ? ON : ''); });
     }
     function narrow(i) { if (pgs[i]) { pgs[i].classList.add(X + 'narrow'); } }
-    // rows 1 and 3 swap their highlighted card in once the answer lands
-    var SIN = { 0: 3500, 2: 4250 };
+    // rows 1, 3 and 4 swap their highlighted card / widget in once the answer lands
+    var SIN = { 0: 3500, 2: 4250, 3: 7900 };
+    // row 4: "Add to dashboard" gets pressed, then shows as added
+    var PRESS = { 3: 7400 };
     function open(i) {
       stage.classList.remove(CLOSED);
-      if (chats[i]) { chats[i].className = X + 'chat ' + ON + ' ' + X + 'talk'; }
+      if (chats[i]) { state(i, ON + ' ' + X + 'talk'); }
+      if (PRESS[i] && chats[i]) {
+        later(function () { chats[i].classList.add(X + 'press'); }, PRESS[i]);
+        later(function () { chats[i].classList.remove(X + 'press'); chats[i].classList.add(X + 'added'); }, PRESS[i] + 250);
+      }
       if (SIN[i] && pgs[i]) { later(function () { pgs[i].classList.add(X + 'sin'); }, SIN[i]); }
     }
     function run(i, first) {
       clear();
       if (reduce) {
         page(i); narrow(i); stage.classList.remove(CLOSED);
-        if (chats[i]) { chats[i].className = X + 'chat ' + ON + ' ' + X + 'done'; }
+        if (chats[i]) { state(i, ON + ' ' + X + 'done' + (PRESS[i] ? ' ' + X + 'added' : '')); }
         if (SIN[i] && pgs[i]) { pgs[i].classList.add(X + 'sin'); }
         return;
       }
@@ -292,8 +303,14 @@
     }
     set(0);
     if ('IntersectionObserver' in window) {
+      if (!reduce) { stage.classList.add('aiast-wait'); }
       new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { started = true; fit(); run(cur, true); }
+        if (e[0].isIntersecting) {
+          // first view: let the screenshot rise in before the page starts reflowing
+          var first = stage.classList.contains('aiast-wait');
+          stage.classList.remove('aiast-wait'); started = true; fit();
+          if (first) { later(function () { run(cur, true); }, 650); } else { run(cur, true); }
+        }
         else { started = false; clear(); stage.classList.add(CLOSED); }
       }, { threshold: 0.5 }).observe(stage);
     } else { started = true; run(cur, true); }
