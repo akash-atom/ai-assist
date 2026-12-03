@@ -27,6 +27,8 @@
 .aiast-x-hero-media canvas,.aiast-x-cta-media canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;z-index:0}
 .aiast-x-scrim{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none}
 .aiast-x-scrim-hero{background:linear-gradient(180deg,rgba(2,99,185,.7) 0%,rgba(2,99,185,.7) 14.5%,rgba(6,99,182,.45) 43.9%,rgba(24,86,141,0) 68.2%)}
+/* phones: the paragraph sits lower in the shorter hero, so the scrim reaches further down behind it */
+@media (max-width:767px){.aiast-x-scrim-hero{background:linear-gradient(180deg,rgba(2,99,185,.7) 0%,rgba(2,99,185,.7) 30%,rgba(6,99,182,.55) 62%,rgba(24,86,141,0) 82%)}}
 .aiast-x-scrim-cta{background:linear-gradient(0deg,rgba(2,99,185,.7) 0%,rgba(2,99,185,.7) 14.5%,rgba(6,99,182,.45) 43.9%,rgba(24,86,141,0) 68.2%)}
 .aiast-hero-copy{will-change:filter,opacity}
 /* intro: only hidden once script.js has marked the page, so the copy never stays invisible without JS */

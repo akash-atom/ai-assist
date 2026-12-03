@@ -191,6 +191,12 @@
     // hero: band sits on the bottom edge, rises once the bottom of the hero is on screen
     if (heroMedia && heroCv) {
       dither(heroCv, heroMedia, src, { flip: false, state: function (r, vh, H) {
+        // phones: the whole hero fits on screen, so a rising band would sit on the copy.
+        // keep a slimmer band waving on the bottom edge instead
+        if (window.innerWidth < 768) {
+          var s = Math.min(0.26 * vh, 0.28 * H) / H;
+          return { soft: s, bot: Math.min(0.2 * vh, 0.18 * H) / H, front: 1 - s * 0.3 };
+        }
         var soft = 0.26 * vh / H, bot = 0.2 * vh / H; var p = clamp01((vh - r.bottom - vh * 0.04) / vh);
         return { soft: soft, bot: bot, front: (1 - soft * 0.3) - p * 0.84 * vh / H };
       } });
